@@ -49,7 +49,7 @@ I left the default login out of this page on purpose. The lab only ran on my own
 
 ## Proof the agent was connected
 
-![Agent active](screenshots/02-agent-active.png)
+![Agent active](02-agent-active.png)
 
 ## What I tested and what Wazuh found
 
@@ -64,8 +64,8 @@ I typed the wrong password at a `sudo` prompt a few times.
 
 Lots of failed passwords in a row can mean someone is guessing. Wazuh tagged it that way.
 
-![Test A events](screenshots/05-test-a-failed-logins-events.png)
-![Test A rule 5557 details](screenshots/06-test-a-rule-5557-expanded.png)
+![Test A events](05-test-a-failed-logins-events.png)
+![Test A rule 5557 details](06-test-a-rule-5557-expanded.png)
 
 ### Test B: New user account
 
@@ -77,8 +77,8 @@ I created a new user with `adduser`, then deleted it.
 
 Attackers sometimes make a new account so they can get back in later. That's why this one has a higher level than the failed passwords. The alert showed the account name, user ID, home folder, and shell.
 
-![Test B events](screenshots/07-test-b-new-user-events.png)
-![Test B rule 5902 details](screenshots/08-test-b-rule-5902-expanded.png)
+![Test B events](07-test-b-new-user-events.png)
+![Test B rule 5902 details](08-test-b-rule-5902-expanded.png)
 
 ### Test C: File changes
 
@@ -91,9 +91,9 @@ I told Wazuh to watch a test folder in real time. Then I made a file in it and c
 
 The second alert showed the file going from 12 bytes to 20 bytes, and the hashes (MD5, SHA-1, SHA-256) were different before and after. That's how you can prove a file was changed.
 
-![Test C events](screenshots/09-test-c-fim-events.png)
-![Test C rule 554 details](screenshots/10-test-c-rule-554-file-added.png)
-![Test C rule 550 details](screenshots/11-test-c-rule-550-checksum-changed.png)
+![Test C events](09-test-c-fim-events.png)
+![Test C rule 554 details](10-test-c-rule-554-file-added.png)
+![Test C rule 550 details](11-test-c-rule-550-checksum-changed.png)
 
 ### A lot of noise
 
@@ -101,8 +101,8 @@ Even with nothing going on, my laptop made thousands of alerts. In one hour the 
 
 This showed me how much of security work is sorting real problems from normal noise. I used the search `NOT rule.id: 52002` to hide it while I looked for my tests.
 
-![AppArmor noise](screenshots/04-apparmor-noise.png)
-![Overview](screenshots/03-overview-alert-summary.png)
+![AppArmor noise](04-apparmor-noise.png)
+![Overview](03-overview-alert-summary.png)
 
 ## Problems I ran into
 
